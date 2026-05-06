@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Warm Clinical Authority - Physiotherapy Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            "colors": {
+                "surface": "#fef9f1",
+                "surface-dim": "#ded9d2",
+                "surface-bright": "#fef9f1",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f8f3eb",
+                "surface-container": "#f2ede5",
+                "surface-container-high": "#ece8e0",
+                "surface-container-highest": "#e7e2da",
+                "on-surface": "#1d1c17",
+                "on-surface-variant": "#414845",
+                "inverse-surface": "#32302b",
+                "inverse-on-surface": "#f5f0e8",
+                "outline": "#727974",
+                "outline-variant": "#c1c8c3",
+                "surface-tint": "#466558",
+                "primary": "#153328",
+                "on-primary": "#ffffff",
+                "primary-container": "#2c4a3e",
+                "on-primary-container": "#98b9a9",
+                "inverse-primary": "#adcebe",
+                "secondary": "#595e6f",
+                "on-secondary": "#ffffff",
+                "secondary-container": "#dbdff4",
+                "on-secondary-container": "#5d6274",
+                "tertiary": "#402a00",
+                "on-tertiary": "#ffffff",
+                "tertiary-container": "#5c3f00",
+                "on-tertiary-container": "#dda94d",
+                "error": "#ba1a1a",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#c8eada",
+                "primary-fixed-dim": "#adcebe",
+                "on-primary-fixed": "#012016",
+                "on-primary-fixed-variant": "#2f4d41",
+                "secondary-fixed": "#dee2f7",
+                "secondary-fixed-dim": "#c1c6da",
+                "on-secondary-fixed": "#161b2a",
+                "on-secondary-fixed-variant": "#414657",
+                "tertiary-fixed": "#ffdeac",
+                "tertiary-fixed-dim": "#f4bd5f",
+                "on-tertiary-fixed": "#281900",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "background": "#fef9f1",
+                "on-background": "#1d1c17"
+            },
+            "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+            "spacing": { "container-max": "1280px", "stack-sm": "0.5rem", "stack-md": "1.5rem", "stack-lg": "3rem", "gutter": "2rem", "section-padding": "clamp(4rem, 8vw, 8rem)" },
+            "fontFamily": { "h3": ["Cormorant Garamond"], "h1": ["Cormorant Garamond"], "label": ["DM Sans"], "stats": ["DM Mono"], "h2": ["Cormorant Garamond"], "body-lg": ["DM Sans"], "body-md": ["DM Sans"] }
+        }
+    }
+}
+</script>
+<style>
+body { font-family: 'DM Sans', sans-serif; background-color: #fef9f1; color: #1d1c17; scroll-behavior: smooth; }
+.tonal-shadow { box-shadow: 0px 20px 40px rgba(26, 31, 46, 0.05); }
+
+/* Custom Wizard Styles to match DESIGN.md */
+.btn-primary {
+    background-color: #dda94d;
+    color: #161b2a;
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: transform 0.2s, opacity 0.2s;
+}
+.btn-primary:not(:disabled):hover { transform: scale(1.05); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-secondary {
+    background-color: transparent;
+    color: #153328;
+    border: 2px solid #153328;
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+}
+.btn-secondary:hover { background-color: #153328; color: #ffffff; }
+
+.service-card {
+    border: 1px solid #e7e2da;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+.service-card:hover {
+    background-color: #f8f3eb;
+    border-color: #adcebe;
+}
+.service-card.selected {
+    border-color: #153328;
+    background-color: #153328;
+    color: #ffffff;
+}
+.service-card.selected .text-on-surface-variant { color: #c8eada; }
+.service-card.selected .text-primary { color: #ffffff; }
+
+.day-pill {
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    border: 1.5px solid #153328;
+    background: transparent;
+    color: #153328;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.day-pill.selected {
+    background-color: #153328;
+    color: #ffffff;
+    border-color: #153328;
+}
+
+.input-field {
+    width: 100%;
+    background-color: #ded9d2;
+    color: #1d1c17;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0.5rem 0.5rem 0 0;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+}
+.input-field:focus { border-bottom-color: #153328; }
+
+.summary-card {
+    background-color: #153328;
+    color: #fef9f1;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    font-size: 1rem;
+}
+.summary-label { color: #adcebe; display: inline-block; width: 120px; font-weight: 500; }
+.summary-val { font-weight: 400; }
+.summary-divider { border-top: 1px solid #2c4a3e; margin: 1rem 0; }
+
+.fade-enter { opacity: 0; transform: translateY(10px); transition: all 0.4s ease; }
+.fade-enter-active { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary-fixed selection:text-primary">
+
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#ebefee] px-10 py-3 bg-surface sticky top-0 z-50">
+    <div class="flex items-center gap-4 text-[#121615]">
+        <div class="size-4 text-primary">
+            <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+                <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+            </svg>
+        </div>
+        <h2 class="text-primary font-h3 text-xl font-bold leading-tight tracking-[-0.015em]"><a href="index.html">Warm Clinical Authority</a></h2>
+    </div>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="conditions.html">Conditions</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="team.html">Team</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="contact.html">Contact</a>
+        </div>
+        <a href="index.html#book" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-[#dda94d] text-[#012016] font-label transition-transform hover:scale-105">
+            <span class="truncate uppercase tracking-widest">Book Appointment</span>
+        </a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="bg-surface py-section-padding">
+    <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+        <div class="flex flex-col gap-stack-md pr-8">
+            <div class="flex flex-wrap gap-3 mb-2">
+                <span class="bg-surface-container-high text-primary px-4 py-2 rounded-full font-label uppercase text-xs tracking-widest border border-outline-variant">15+ Years Experience</span>
+                <span class="bg-surface-container-high text-primary px-4 py-2 rounded-full font-label uppercase text-xs tracking-widest border border-outline-variant">BUPA Preferred</span>
+            </div>
+            <h1 class="font-h1 text-primary italic">Recovery starts with the right hands.</h1>
+            <p class="font-body-lg text-on-surface-variant max-w-lg">
+                Experience premium physiotherapy care tailored to your unique needs. We blend high-end clinical expertise with a restorative, empathetic environment to guide your recovery journey gracefully.
+            </p>
+            <div class="pt-4">
+                <a href="#book" class="inline-flex items-center justify-center rounded-full px-8 py-4 bg-[#dda94d] text-[#161b2a] font-label uppercase tracking-widest transition-transform hover:scale-105 shadow-md">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+        <div class="relative h-[600px] rounded-xl overflow-hidden shadow-lg border border-surface-container-high">
+            <img alt="Physiotherapy session" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd3TFxr5uj745lM1_n0TgCtpEw8nDz1NAZEaIJqjYYW2B0tgnazjE0XhKt1JxUHRrtKvRK-pCM5CZovc6-0-RBwtpqoWHSDMRajEdtjzw01dTuSGQh_SXq3i24l047vEnpXwSegc2ViNPMHDbX9JbujCTUAcv9xWoRLgFpJqpAfefLf4NiMHG_KwSCvFNNVzBJTN4377B0J4CeoYHwOviQxv4KiwC-mJa7cwtTT83BlE8_FcAoBrpRbyjaLWAOEqzPtUolAi3LWOU"/>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="bg-[#1a1f2e] py-12 border-y border-surface-container-high">
+    <div class="max-w-container-max mx-auto px-gutter flex flex-wrap justify-center md:justify-between items-center gap-8 text-center">
+        <div class="flex flex-col gap-2">
+            <span class="font-stats text-[#dda94d]">500+</span>
+            <span class="font-label text-surface uppercase tracking-widest text-xs">Patients Treated</span>
+        </div>
+        <div class="hidden md:block w-px h-12 bg-surface opacity-30"></div>
+        <div class="flex flex-col gap-2">
+            <span class="font-stats text-[#dda94d]">4.9/5</span>
+            <span class="font-label text-surface uppercase tracking-widest text-xs">Average Rating</span>
+        </div>
+        <div class="hidden md:block w-px h-12 bg-surface opacity-30"></div>
+        <div class="flex flex-col gap-2">
+            <span class="font-stats text-[#dda94d]">15+</span>
+            <span class="font-label text-surface uppercase tracking-widest text-xs">Years Experience</span>
+        </div>
+        <div class="hidden md:block w-px h-12 bg-surface opacity-30"></div>
+        <div class="flex flex-col gap-2">
+            <span class="font-stats text-[#dda94d]">3</span>
+            <span class="font-label text-surface uppercase tracking-widest text-xs">Clinic Locations</span>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="bg-surface-container py-section-padding">
+    <div class="max-w-container-max mx-auto px-gutter flex flex-col gap-stack-lg">
+        <div class="text-center flex flex-col gap-stack-sm items-center">
+            <span class="font-label text-primary uppercase tracking-widest text-sm">Our Expertise</span>
+            <h2 class="font-h2 text-primary">Premium Services</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group bg-surface-container-lowest border border-surface-container-high rounded-xl p-8 flex flex-col gap-6 transition-all duration-300 hover:bg-[#e8f0ee] hover:border-[#adcebe] hover:-translate-y-1 tonal-shadow">
+                <div class="h-48 rounded-lg overflow-hidden relative">
+                    <img alt="Physiotherapy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbYQlMzoE0UrzowFZ0-AYHF0K0TcHdKd8KJghxoAC6MtDj__hmbbwbn4MHCPvb85CKLb3b3_dvCbx3TBnv0CQR0qxE7h0Mf7MUKyMsqPYKl06M53qvsbMViIQubVzu8DhKuiXFDpXqP6TZ3Gq7rEUrmx6roIPKPKlKx2oSf1Asp_2zpEGsU_usCXMvqllClL8mm8sIA55rF88HusOKGwvLSeExUwsSALDHq0za2arXca1ZCuxVbc_9-m8YVWeeBOk-a8amBba8tmg"/>
+                </div>
+                <div class="flex flex-col gap-2 flex-grow">
+                    <h3 class="font-h3 text-primary text-2xl">Physiotherapy</h3>
+                    <p class="font-body-md text-on-surface-variant">Expert assessment and bespoke treatment plans designed to alleviate pain, restore mobility, and prevent future injury.</p>
+                </div>
+            </div>
+            <div class="group bg-surface-container-lowest border border-surface-container-high rounded-xl p-8 flex flex-col gap-6 transition-all duration-300 hover:bg-[#e8f0ee] hover:border-[#adcebe] hover:-translate-y-1 tonal-shadow">
+                <div class="h-48 rounded-lg overflow-hidden relative">
+                    <img alt="Clinical Pilates" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKkfw0mmpiA5pfL8yCA_tElar7VzlyGKvhN3G8FdXZvzYaHNdYoAj4dICNqctCWi7gFM2WZdfOCVgVOIPQ2vHfl_qsVsQHDg2K-0CjAVIAuZWnzfWXPULCbT8N8gGP1FYxni0IXh6cJ92Cv0rfbRAEWZ5CoolpzK1rPpUcsNxpPgR6WemJuT4du1LlKsvssK05MHBWq5y-Rz-GK2g_iMRyv1z1PqgfVDsRQ4FZujSZ6j2f6JUeirJ3mJlcEbKbDhy0_5Q-wCTl2_k"/>
+                </div>
+                <div class="flex flex-col gap-2 flex-grow">
+                    <h3 class="font-h3 text-primary text-2xl">Clinical Pilates</h3>
+                    <p class="font-body-md text-on-surface-variant">Tailored core strengthening and rehabilitation programs utilizing specialized equipment for optimal biomechanical alignment.</p>
+                </div>
+            </div>
+            <div class="group bg-surface-container-lowest border border-surface-container-high rounded-xl p-8 flex flex-col gap-6 transition-all duration-300 hover:bg-[#e8f0ee] hover:border-[#adcebe] hover:-translate-y-1 tonal-shadow">
+                <div class="h-48 rounded-lg overflow-hidden relative">
+                    <img alt="Sports Massage" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNvLU9latnVQGZoBztjPL-v25uVwxU6I-iK-HEEsgIV0h7PCWLAp5i50QBBXNnrQ7WU81DKfy0LCs8Zoir3CkLHw_cfygLBaHRQyPd820i6cZh9EvN63iqEU3_SdV23oUFGjBOz23Ibi-W_BOra3hfZlJgIwwwblzRWJTb4q2T7Fc3VOahhufIbWhn_FYcjs5h9Swqb0Ioh_vsxMADqeaMOFIriOMwBhAjzuMYq9YqgyWcqR4kibanYesghpuWkT7Hat0ZGLhZdFQ"/>
+                </div>
+                <div class="flex flex-col gap-2 flex-grow">
+                    <h3 class="font-h3 text-primary text-2xl">Sports Massage</h3>
+                    <p class="font-body-md text-on-surface-variant">Targeted deep tissue therapies to accelerate muscle recovery, reduce tension, and enhance athletic performance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Booking Wizard Section -->
+<section id="book" class="bg-surface py-section-padding border-t border-surface-container-high">
+    <div class="max-w-container-max mx-auto px-gutter flex flex-col items-center">
+        <div class="text-center flex flex-col gap-stack-sm items-center mb-stack-lg">
+            <span class="font-label text-primary uppercase tracking-widest text-sm">Book Appointment</span>
+            <h2 class="font-h2 text-primary">Request a Session</h2>
+            <p class="font-body-lg text-on-surface-variant max-w-2xl text-center">Request your appointment below. Our clinic will call to confirm your details.</p>
+        </div>
+
+        <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl p-6 md:p-10 shadow-lg border border-surface-container-high">
+            <!-- Progress Bar -->
+            <div id="progress-container" class="flex gap-2 mb-8">
+                <div id="pb-1" class="h-1 flex-1 rounded-full bg-[#dda94d] transition-colors duration-300"></div>
+                <div id="pb-2" class="h-1 flex-1 rounded-full bg-[#ded9d2] transition-colors duration-300"></div>
+                <div id="pb-3" class="h-1 flex-1 rounded-full bg-[#ded9d2] transition-colors duration-300"></div>
+                <div id="pb-4" class="h-1 flex-1 rounded-full bg-[#ded9d2] transition-colors duration-300"></div>
+            </div>
+
+            <!-- Step 1: Service -->
+            <div id="step-1" class="fade-enter fade-enter-active">
+                <h3 class="font-h3 text-primary text-3xl mb-2">What brings you in?</h3>
+                <p class="font-body-md text-on-surface-variant mb-8">Select the service you're looking for</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="service-grid">
+                    <div class="service-card" data-value="Musculoskeletal & Joint Pain">
+                        <div class="text-3xl">🦴</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Musculoskeletal & Joint Pain</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Back, neck, shoulder, knee</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Sports Injury">
+                        <div class="text-3xl">🏃</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Sports Injury</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">ACL, muscle strains, return to sport</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Neurological Rehab">
+                        <div class="text-3xl">🧠</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Neurological Rehab</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Stroke, nerve pain, vertigo</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Post-Surgical Rehab">
+                        <div class="text-3xl">🔪</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Post-Surgical Rehab</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Recovery after joint or spinal surgery</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Acupuncture">
+                        <div class="text-3xl">🪡</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Acupuncture</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Included at no extra charge</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Custom Orthotics">
+                        <div class="text-3xl">👟</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Custom Orthotics</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Gait analysis, custom insoles</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="WorkCover / MVA Claim">
+                        <div class="text-3xl">📋</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">WorkCover / MVA Claim</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Bulk billed — bring your claim number</p>
+                        </div>
+                    </div>
+                    <div class="service-card" data-value="Medicare EPC Plan">
+                        <div class="text-3xl">🏥</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Medicare EPC Plan</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">Bulk billed — bring your GP referral</p>
+                        </div>
+                    </div>
+                    <div class="service-card sm:col-span-2" data-value="Not Sure">
+                        <div class="text-3xl">❓</div>
+                        <div>
+                            <h4 class="font-label text-primary text-base mb-1">Not Sure</h4>
+                            <p class="font-body-md text-on-surface-variant text-sm">I'd like to discuss my condition</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button id="btn-next-1" disabled class="btn-primary">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Timing -->
+            <div id="step-2" class="hidden fade-enter">
+                <h3 class="font-h3 text-primary text-3xl mb-6">When works for you?</h3>
+                
+                <div class="mb-8">
+                    <h4 class="font-label text-on-surface-variant uppercase text-xs tracking-widest mb-3">Practitioner Preference</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="practitioner-grid">
+                        <div class="service-card" data-value="Vee">
+                            <div>
+                                <h4 class="font-label text-primary text-base">Vee</h4>
+                                <p class="font-body-md text-on-surface-variant text-sm">Senior Physio</p>
+                            </div>
+                        </div>
+                        <div class="service-card" data-value="Jason">
+                            <div>
+                                <h4 class="font-label text-primary text-base">Jason</h4>
+                                <p class="font-body-md text-on-surface-variant text-sm">Senior Physio</p>
+                            </div>
+                        </div>
+                        <div class="service-card selected" data-value="No preference">
+                            <div>
+                                <h4 class="font-label text-primary text-base">No preference</h4>
+                                <p class="font-body-md text-on-surface-variant text-sm">First available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="font-label text-on-surface-variant uppercase text-xs tracking-widest mb-3">Preferred Days (Multi-select)</h4>
+                    <div class="flex flex-wrap gap-2" id="days-grid">
+                        <button class="day-pill" data-value="Monday">Mon</button>
+                        <button class="day-pill" data-value="Tuesday">Tue</button>
+                        <button class="day-pill" data-value="Wednesday">Wed</button>
+                        <button class="day-pill" data-value="Thursday">Thu</button>
+                        <button class="day-pill" data-value="Friday">Fri</button>
+                        <button class="day-pill" data-value="Saturday">Sat</button>
+                        <button class="day-pill" data-value="Sunday">Sun</button>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="font-label text-on-surface-variant uppercase text-xs tracking-widest mb-3">Preferred Time of Day</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="time-grid">
+                        <div class="service-card" data-value="Morning (Before 12pm)">
+                            <div class="text-2xl">🌅</div>
+                            <div><h4 class="font-label text-primary text-base">Morning</h4><p class="font-body-md text-on-surface-variant text-sm">Before 12pm</p></div>
+                        </div>
+                        <div class="service-card" data-value="Afternoon (12pm - 5pm)">
+                            <div class="text-2xl">☀️</div>
+                            <div><h4 class="font-label text-primary text-base">Afternoon</h4><p class="font-body-md text-on-surface-variant text-sm">12pm - 5pm</p></div>
+                        </div>
+                        <div class="service-card" data-value="Evening (After 5pm)">
+                            <div class="text-2xl">🌙</div>
+                            <div><h4 class="font-label text-primary text-base">Evening</h4><p class="font-body-md text-on-surface-variant text-sm">After 5pm</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="font-body-md text-on-surface-variant text-sm italic mb-8">Exact appointment time will be confirmed by the clinic via phone.</p>
+
+                <div class="mt-8 flex justify-between">
+                    <button id="btn-back-1" class="btn-secondary">&larr; Back</button>
+                    <button id="btn-next-2" disabled class="btn-primary">Next &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Details -->
+            <div id="step-3" class="hidden fade-enter">
+                <h3 class="font-h3 text-primary text-3xl mb-6">A little about you</h3>
+                
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <input type="text" id="b-name" class="input-field" placeholder="Full Name *" required>
+                    </div>
+                    <div>
+                        <input type="tel" id="b-phone" class="input-field" placeholder="Phone Number *" required>
+                    </div>
+                    <div>
+                        <input type="email" id="b-email" class="input-field" placeholder="Email Address (Optional)">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="font-label text-on-surface-variant uppercase text-xs tracking-widest mb-3">Are you a new patient?</h4>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="patient-type" value="New Patient" class="text-primary focus:ring-primary w-5 h-5" checked>
+                            <span class="font-body-md">New Patient</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="patient-type" value="Returning Patient" class="text-primary focus:ring-primary w-5 h-5">
+                            <span class="font-body-md">Returning Patient</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="referral-group" class="mb-6">
+                    <h4 class="font-label text-on-surface-variant uppercase text-xs tracking-widest mb-3">How did you hear about us?</h4>
+                    <select id="b-referral" class="input-field cursor-pointer">
+                        <option value="">Select an option</option>
+                        <option value="Google Search">Google Search</option>
+                        <option value="Google Maps">Google Maps</option>
+                        <option value="Friend/Family">Friend / Family referral</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <select id="b-fund" class="input-field cursor-pointer">
+                        <option value="None/Other">Select Health Fund (Optional)</option>
+                        <option value="BUPA">BUPA</option>
+                        <option value="Medibank">Medibank</option>
+                        <option value="NIB">NIB</option>
+                        <option value="HCF">HCF</option>
+                        <option value="Medicare EPC">Medicare EPC</option>
+                        <option value="Self-funded">Self-funded / No fund</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <textarea id="b-concern" rows="3" class="input-field resize-none" placeholder="Brief description of your condition (optional) e.g. lower back pain for 3 weeks..."></textarea>
+                </div>
+
+                <div class="mb-8">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" id="b-agree" class="mt-1 text-primary focus:ring-primary w-5 h-5 rounded" required>
+                        <span class="font-body-md text-sm text-on-surface-variant">I understand the clinic will call me on the number above to confirm my appointment. Cancellations require at least 1 working day notice before 11am.</span>
+                    </label>
+                </div>
+
+                <div class="mt-8 flex justify-between">
+                    <button id="btn-back-2" class="btn-secondary">&larr; Back</button>
+                    <button id="btn-next-3" disabled class="btn-primary">Review Booking &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Review -->
+            <div id="step-4" class="hidden fade-enter">
+                <h3 class="font-h3 text-primary text-3xl mb-2">Confirm your booking</h3>
+                <p class="font-body-md text-on-surface-variant mb-6">Check your details before sending</p>
+
+                <div class="summary-card mb-8">
+                    <div class="mb-4">
+                        <div class="font-label uppercase tracking-widest text-xs mb-2 text-[#e7e2da] opacity-70">Booking Request Summary</div>
+                        <div class="summary-divider"></div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <div><span class="summary-label">Service</span><span id="sum-service" class="summary-val"></span></div>
+                        <div><span class="summary-label">Practitioner</span><span id="sum-practitioner" class="summary-val"></span></div>
+                        <div><span class="summary-label">Preferred</span><span id="sum-days" class="summary-val"></span></div>
+                        <div><span class="summary-label">Time</span><span id="sum-time" class="summary-val"></span></div>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <div><span class="summary-label">Name</span><span id="sum-name" class="summary-val"></span></div>
+                        <div><span class="summary-label">Phone</span><span id="sum-phone" class="summary-val"></span></div>
+                        <div><span class="summary-label">Patient</span><span id="sum-patient" class="summary-val"></span></div>
+                        <div><span class="summary-label">Health Fund</span><span id="sum-fund" class="summary-val"></span></div>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div>
+                        <span class="summary-label block mb-1">Concern</span>
+                        <div id="sum-concern" class="summary-val text-[#e7e2da]"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row justify-between gap-4">
+                    <button id="btn-back-3" class="btn-secondary w-full sm:w-auto">&larr; Edit Details</button>
+                    <button id="btn-submit" class="btn-primary w-full sm:w-auto flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-sm">mail</span> Send Request
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 5: Success -->
+            <div id="step-5" class="hidden fade-enter text-center py-10">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-[#c8eada] rounded-full mb-6">
+                    <span class="material-symbols-outlined text-4xl text-[#153328]">check_circle</span>
+                </div>
+                <h3 class="font-h3 text-primary text-4xl mb-4">Request Sent</h3>
+                <p class="font-body-lg text-on-surface-variant mb-6 max-w-md mx-auto">
+                    Thank you, <strong id="success-name" class="text-primary"></strong>. Your request has been sent to our clinical team.
+                </p>
+                <div class="bg-surface-container p-6 rounded-xl text-left max-w-md mx-auto mb-8 border border-surface-container-high">
+                    <h4 class="font-label text-primary uppercase tracking-widest text-xs mb-3">What happens next:</h4>
+                    <ul class="space-y-2 font-body-md text-on-surface-variant text-sm">
+                        <li class="flex items-start gap-2"><span class="text-primary">&rarr;</span> The clinic will call you on your provided number to confirm your appointment time.</li>
+                        <li class="flex items-start gap-2"><span class="text-primary">&rarr;</span> Please keep your phone available during clinic hours.</li>
+                    </ul>
+                </div>
+                <a href="#" onclick="location.reload()" class="btn-secondary">Make Another Booking</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Location & Contact -->
+<section class="bg-surface-container py-section-padding border-t border-surface-container-high">
+    <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+        <div class="flex flex-col gap-stack-md pr-8">
+            <div class="flex flex-col gap-stack-sm">
+                <span class="font-label text-primary uppercase tracking-widest text-sm">Visit Us</span>
+                <h2 class="font-h2 text-primary">Our Sanctuary</h2>
+                <p class="font-body-lg text-on-surface-variant">Located in the heart of the medical district, our clinic offers a discrete, calming environment designed to facilitate your healing process.</p>
+            </div>
+            <div class="flex flex-col gap-6 mt-4">
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-on-tertiary-container mt-1">location_on</span>
+                    <div>
+                        <p class="font-label text-primary uppercase tracking-widest text-xs mb-1">Address</p>
+                        <p class="font-body-md text-on-surface-variant">124 Harley Street<br/>London, W1G 7PR</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-on-tertiary-container mt-1">schedule</span>
+                    <div>
+                        <p class="font-label text-primary uppercase tracking-widest text-xs mb-1">Hours</p>
+                        <p class="font-body-md text-on-surface-variant">Mon-Fri: 8:00 AM - 7:00 PM<br/>Sat: 9:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-on-tertiary-container mt-1">call</span>
+                    <div>
+                        <p class="font-label text-primary uppercase tracking-widest text-xs mb-1">Contact</p>
+                        <p class="font-body-md text-on-surface-variant">+44 20 7123 4567<br/>reception@clinicalauthority.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-[500px] w-full rounded-xl overflow-hidden shadow-lg border border-surface-container-high bg-surface-container-lowest flex items-center justify-center">
+            <img alt="Map location" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXE0ttqechuyqpg-AS0iPmCV899ZWH4L37pQMmziVLa165j2yR3QiwzeI3qk4MTAGmwNf90Bu0ceyQIjhGNwEI6GvS5uWRP-yb0W2YjLLJNGfx8cLxQCiZ_x8kVbuVwtjWDrhWoDISft-vziM2_X5PUQ7Pgk8e-AP-R8QBF0Deh5knqRCRNNGmjsz30LiNZIp3IKxJlyvflngzqhBL1KtxoWlzBCMJc74Or60A4kh-Z7LuFkgzAxOTVrEeRae2sEBVdTBPQgKLXIo"/>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Component -->
+<footer class="bg-surface-dim py-8 border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto px-gutter text-center">
+        <p class="font-body-md text-on-surface-variant">&copy; 2026 Warm Clinical Authority. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Wizard State
+    const state = {
+        step: 1,
+        service: null,
+        practitioner: 'No preference',
+        days: [],
+        time: null,
+        name: '',
+        phone: '',
+        email: '',
+        patientType: 'New Patient',
+        referral: '',
+        fund: 'None/Other',
+        concern: '',
+        agreed: false
+    };
+
+    // DOM Elements
+    const steps = [
+        document.getElementById('step-1'),
+        document.getElementById('step-2'),
+        document.getElementById('step-3'),
+        document.getElementById('step-4'),
+        document.getElementById('step-5')
+    ];
+    
+    const progressBars = [
+        document.getElementById('pb-1'),
+        document.getElementById('pb-2'),
+        document.getElementById('pb-3'),
+        document.getElementById('pb-4')
+    ];
+
+    const btnNext1 = document.getElementById('btn-next-1');
+    const btnNext2 = document.getElementById('btn-next-2');
+    const btnNext3 = document.getElementById('btn-next-3');
+    const btnBack1 = document.getElementById('btn-back-1');
+    const btnBack2 = document.getElementById('btn-back-2');
+    const btnBack3 = document.getElementById('btn-back-3');
+    const btnSubmit = document.getElementById('btn-submit');
+
+    // UI Updates
+    function updateStep() {
+        steps.forEach((el, index) => {
+            if (index + 1 === state.step) {
+                el.classList.remove('hidden');
+                // Trigger reflow for animation
+                void el.offsetWidth;
+                el.classList.add('fade-enter-active');
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('fade-enter-active');
+            }
+        });
+
+        if (state.step <= 4) {
+            document.getElementById('progress-container').classList.remove('hidden');
+            progressBars.forEach((pb, index) => {
+                if (index + 1 < state.step) {
+                    pb.className = 'h-1 flex-1 rounded-full bg-[#153328] transition-colors duration-300'; // Done
+                } else if (index + 1 === state.step) {
+                    pb.className = 'h-1 flex-1 rounded-full bg-[#dda94d] transition-colors duration-300'; // Active
+                } else {
+                    pb.className = 'h-1 flex-1 rounded-full bg-[#ded9d2] transition-colors duration-300'; // Upcoming
+                }
+            });
+        } else {
+            document.getElementById('progress-container').classList.add('hidden');
+        }
+
+        if (state.step === 4) populateSummary();
+    }
+
+    // Step 1: Service Selection
+    document.querySelectorAll('#service-grid .service-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('#service-grid .service-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.service = card.dataset.value;
+            btnNext1.disabled = false;
+        });
+    });
+
+    // Step 2: Timing
+    document.querySelectorAll('#practitioner-grid .service-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('#practitioner-grid .service-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.practitioner = card.dataset.value;
+        });
+    });
+
+    document.querySelectorAll('#days-grid .day-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            pill.classList.toggle('selected');
+            const day = pill.dataset.value;
+            if (state.days.includes(day)) {
+                state.days = state.days.filter(d => d !== day);
+            } else {
+                state.days.push(day);
+            }
+            validateStep2();
+        });
+    });
+
+    document.querySelectorAll('#time-grid .service-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('#time-grid .service-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.time = card.dataset.value;
+            validateStep2();
+        });
+    });
+
+    function validateStep2() {
+        btnNext2.disabled = !(state.days.length > 0 && state.time);
+    }
+
+    // Step 3: Details Validation
+    const nameInput = document.getElementById('b-name');
+    const phoneInput = document.getElementById('b-phone');
+    const agreeInput = document.getElementById('b-agree');
+    const patientRadios = document.querySelectorAll('input[name="patient-type"]');
+    const referralGroup = document.getElementById('referral-group');
+
+    function validateStep3() {
+        state.name = nameInput.value.trim();
+        state.phone = phoneInput.value.trim();
+        state.agreed = agreeInput.checked;
+        btnNext3.disabled = !(state.name && state.phone && state.agreed);
+    }
+
+    nameInput.addEventListener('input', validateStep3);
+    phoneInput.addEventListener('input', validateStep3);
+    agreeInput.addEventListener('change', validateStep3);
+
+    patientRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            state.patientType = e.target.value;
+            if (state.patientType === 'New Patient') {
+                referralGroup.classList.remove('hidden');
+            } else {
+                referralGroup.classList.add('hidden');
+                document.getElementById('b-referral').value = '';
+            }
+        });
+    });
+
+    // Populate Summary
+    function populateSummary() {
+        state.email = document.getElementById('b-email').value.trim();
+        state.fund = document.getElementById('b-fund').value;
+        state.referral = document.getElementById('b-referral').value;
+        state.concern = document.getElementById('b-concern').value.trim();
+
+        document.getElementById('sum-service').textContent = state.service;
+        document.getElementById('sum-practitioner').textContent = state.practitioner;
+        document.getElementById('sum-days').textContent = state.days.join(', ');
+        document.getElementById('sum-time').textContent = state.time;
+        
+        document.getElementById('sum-name').textContent = state.name;
+        document.getElementById('sum-phone').textContent = state.phone;
+        document.getElementById('sum-patient').textContent = state.patientType + (state.referral ? ` (${state.referral})` : '');
+        document.getElementById('sum-fund').textContent = state.fund;
+        document.getElementById('sum-concern').textContent = state.concern || 'Not specified';
+    }
+
+    // Navigation
+    btnNext1.addEventListener('click', () => { state.step = 2; updateStep(); });
+    btnNext2.addEventListener('click', () => { state.step = 3; updateStep(); });
+    btnNext3.addEventListener('click', () => { state.step = 4; updateStep(); });
+    
+    btnBack1.addEventListener('click', () => { state.step = 1; updateStep(); });
+    btnBack2.addEventListener('click', () => { state.step = 2; updateStep(); });
+    btnBack3.addEventListener('click', () => { state.step = 3; updateStep(); });
+
+    // Submit
+    btnSubmit.addEventListener('click', () => {
+        const subject = encodeURIComponent(`Appointment Request — ${state.name} — ${state.service}`);
+        const body = encodeURIComponent(
+`Warm Clinical Authority — New Appointment Request
+============================================
+
+SERVICE REQUESTED
+Service:        ${state.service}
+Practitioner:   ${state.practitioner}
+Preferred Days: ${state.days.join(', ')}
+Preferred Time: ${state.time}
+
+PATIENT DETAILS
+Name:           ${state.name}
+Phone:          ${state.phone}
+Email:          ${state.email || 'Not provided'}
+Patient Type:   ${state.patientType}
+Health Fund:    ${state.fund}
+Heard via:      ${state.referral || 'N/A'}
+
+CONDITION / CONCERN
+${state.concern || 'Not specified'}
+
+============================================
+This booking request was submitted via the website.
+Please call ${state.name} on ${state.phone} to confirm the appointment.`
+        );
+
+        window.location.href = `mailto:reception@clinicalauthority.com?subject=${subject}&body=${body}`;
+        
+        // Show success step after a brief delay
+        setTimeout(() => {
+            document.getElementById('success-name').textContent = state.name.split(' ')[0];
+            state.step = 5;
+            updateStep();
+        }, 1000);
+    });
+
+    // Init
+    updateStep();
+});
+</script>
+</body>
+</html>

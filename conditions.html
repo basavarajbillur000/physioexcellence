@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conditions - Physio Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            "colors": {
+                "surface": "#fef9f1",
+                "surface-dim": "#ded9d2",
+                "surface-bright": "#fef9f1",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f8f3eb",
+                "surface-container": "#f2ede5",
+                "surface-container-high": "#ece8e0",
+                "surface-container-highest": "#e7e2da",
+                "on-surface": "#1d1c17",
+                "on-surface-variant": "#414845",
+                "inverse-surface": "#32302b",
+                "inverse-on-surface": "#f5f0e8",
+                "outline": "#727974",
+                "outline-variant": "#c1c8c3",
+                "surface-tint": "#466558",
+                "primary": "#153328",
+                "on-primary": "#ffffff",
+                "primary-container": "#2c4a3e",
+                "on-primary-container": "#98b9a9",
+                "inverse-primary": "#adcebe",
+                "secondary": "#595e6f",
+                "on-secondary": "#ffffff",
+                "secondary-container": "#dbdff4",
+                "on-secondary-container": "#5d6274",
+                "tertiary": "#402a00",
+                "on-tertiary": "#ffffff",
+                "tertiary-container": "#5c3f00",
+                "on-tertiary-container": "#dda94d",
+                "error": "#ba1a1a",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#c8eada",
+                "primary-fixed-dim": "#adcebe",
+                "on-primary-fixed": "#012016",
+                "on-primary-fixed-variant": "#2f4d41",
+                "secondary-fixed": "#dee2f7",
+                "secondary-fixed-dim": "#c1c6da",
+                "on-secondary-fixed": "#161b2a",
+                "on-secondary-fixed-variant": "#414657",
+                "tertiary-fixed": "#ffdeac",
+                "tertiary-fixed-dim": "#f4bd5f",
+                "on-tertiary-fixed": "#281900",
+                "on-tertiary-fixed-variant": "#5f4100",
+                "background": "#fef9f1",
+                "on-background": "#1d1c17"
+            },
+            "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+            "spacing": { "container-max": "1280px", "stack-sm": "0.5rem", "stack-md": "1.5rem", "stack-lg": "3rem", "gutter": "2rem", "section-padding": "clamp(4rem, 8vw, 8rem)" },
+            "fontFamily": { "h3": ["Cormorant Garamond"], "h1": ["Cormorant Garamond"], "label": ["DM Sans"], "stats": ["DM Mono"], "h2": ["Cormorant Garamond"], "body-lg": ["DM Sans"], "body-md": ["DM Sans"] }
+        }
+    }
+}
+</script>
+<style>
+body { font-family: 'DM Sans', sans-serif; background-color: #fef9f1; color: #1d1c17; scroll-behavior: smooth; }
+.tonal-shadow { box-shadow: 0px 20px 40px rgba(26, 31, 46, 0.05); }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden">
+
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#ebefee] px-10 py-3 bg-surface sticky top-0 z-50">
+    <div class="flex items-center gap-4 text-[#121615]">
+        <div class="size-4 text-primary">
+            <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+                <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+            </svg>
+        </div>
+        <h2 class="text-primary font-h3 text-xl font-bold leading-tight tracking-[-0.015em]"><a href="index.html">Warm Clinical Authority</a></h2>
+    </div>
+    <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="services.html">Services</a>
+            <a class="text-primary font-label transition-colors" href="conditions.html">Conditions</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="team.html">Team</a>
+            <a class="text-on-surface font-label hover:text-primary transition-colors" href="contact.html">Contact</a>
+        </div>
+        <a href="index.html#book" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-[#dda94d] text-[#012016] font-label transition-transform hover:scale-105">
+            <span class="truncate uppercase tracking-widest">Book Appointment</span>
+        </a>
+    </div>
+</header>
+
+<main class="w-full flex flex-col">
+    <!-- Interactive Body Map Section -->
+    <section class="w-full py-section-padding px-gutter bg-surface flex flex-col items-center">
+        <div class="max-w-container-max w-full mx-auto flex flex-col gap-stack-lg">
+            <div class="text-center max-w-2xl mx-auto flex flex-col gap-stack-sm">
+                <span class="font-label text-primary uppercase tracking-widest text-sm">Interactive Guide</span>
+                <h2 class="font-h2 text-primary">Where does it hurt?</h2>
+                <p class="font-body-lg text-on-surface-variant">Select an area on the body map to explore common conditions and learn how our specialized treatments can accelerate your recovery.</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-gutter items-center justify-center">
+                <!-- Body Map Visual -->
+                <div class="w-full md:w-1/2 flex justify-center p-8 bg-surface-container rounded-xl border border-surface-variant shadow-[0px_20px_40px_rgba(26,31,46,0.05)] relative overflow-hidden">
+                    <div class="w-full max-w-[400px] aspect-[3/4] bg-center bg-no-repeat bg-contain relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZIHyFbKADrVEIYHDPd2UKlUamwsmGkVQd6HqxDTc-LmUA_ZzVSKXL9cIVc7DYQCYSOxyQtJ5cJawxSKN79j3D8nZjrX_LgqKjZg4-JeXkvOjrZB6d0vFasRkeo2AXHtZtMWsZoPvMOQBApa5WFYKaI9D9yq_3EPfcwTrE7Yc18pS2v3cctEQQw3htOPSxXag73AUetZ-WFfW8aNihJZr951KiC-3R3feNv5gdJfw6urT8CmgWgRLdXVrRtmXLXmjhsYzXqSQh2mE');">
+                        <!-- Interactive Hotspots -->
+                        <button aria-label="Neck" class="absolute top-[20%] left-[50%] -translate-x-1/2 w-8 h-8 rounded-full bg-tertiary-fixed-dim/30 border-2 border-tertiary-fixed-dim flex items-center justify-center hover:bg-[#f4bd5f] transition-colors group cursor-pointer">
+                            <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                        </button>
+                        <button aria-label="Back" class="absolute top-[35%] left-[50%] -translate-x-1/2 w-8 h-8 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center hover:bg-primary transition-colors group cursor-pointer">
+                            <div class="w-2 h-2 rounded-full bg-primary group-hover:bg-surface"></div>
+                        </button>
+                        <button aria-label="Right Knee" class="absolute top-[70%] left-[35%] w-8 h-8 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center hover:bg-primary transition-colors group cursor-pointer">
+                            <div class="w-2 h-2 rounded-full bg-primary group-hover:bg-surface"></div>
+                        </button>
+                        <button aria-label="Left Knee" class="absolute top-[70%] right-[35%] w-8 h-8 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center hover:bg-primary transition-colors group cursor-pointer">
+                            <div class="w-2 h-2 rounded-full bg-primary group-hover:bg-surface"></div>
+                        </button>
+                    </div>
+                </div>
+                <!-- Conditions List -->
+                <div class="w-full md:w-1/2 flex flex-col gap-stack-md">
+                    <div class="flex items-center gap-4 border-b border-surface-variant pb-4">
+                        <span class="material-symbols-outlined text-[#f4bd5f] text-3xl">medical_information</span>
+                        <h3 class="font-h3 text-primary italic">Spine &amp; Back</h3>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <a class="group block p-6 bg-surface-container-lowest rounded-lg border border-surface-variant hover:border-[#adcebe] hover:bg-[#E8F0EE] transition-all duration-300 shadow-sm hover:shadow-[0px_20px_40px_rgba(26,31,46,0.05)]" href="#">
+                            <h4 class="font-h3 text-primary text-2xl mb-2 group-hover:text-primary-container transition-colors">Sciatica</h4>
+                            <p class="font-body-md text-on-surface-variant mb-4">Radiating pain along the sciatic nerve, typically affecting one side of the lower body.</p>
+                            <span class="font-label text-primary uppercase text-xs flex items-center gap-2 group-hover:gap-3 transition-all">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a class="group block p-6 bg-surface-container-lowest rounded-lg border border-surface-variant hover:border-[#adcebe] hover:bg-[#E8F0EE] transition-all duration-300 shadow-sm hover:shadow-[0px_20px_40px_rgba(26,31,46,0.05)]" href="#">
+                            <h4 class="font-h3 text-primary text-2xl mb-2 group-hover:text-primary-container transition-colors">Herniated Disc</h4>
+                            <p class="font-body-md text-on-surface-variant mb-4">A condition where the soft center of a spinal disc pushes through a crack in the tougher exterior casing.</p>
+                            <span class="font-label text-primary uppercase text-xs flex items-center gap-2 group-hover:gap-3 transition-all">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Not Sure Section -->
+    <section class="w-full py-section-padding px-gutter bg-surface-container-low border-y border-surface-variant">
+        <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-stack-md">
+            <span class="material-symbols-outlined text-[#f4bd5f] text-5xl mb-2">vital_signs</span>
+            <h2 class="font-h2 text-primary italic">Not sure what's wrong?</h2>
+            <p class="font-body-lg text-on-surface-variant mb-4">
+                Pain can be complex, and self-diagnosis often leads to prolonged discomfort. Our experienced clinicians are here to provide a thorough, empathetic assessment and a clear, personalized diagnosis. You don't have to navigate this alone.
+            </p>
+            <a href="index.html#book" class="px-8 py-3 rounded-full border-2 border-primary text-primary font-label uppercase tracking-widest hover:bg-primary hover:text-surface transition-colors bg-transparent">
+                Request an Assessment
+            </a>
+        </div>
+    </section>
+    
+    <!-- Final CTA Banner -->
+    <section class="w-full py-section-padding px-gutter bg-primary relative overflow-hidden">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-stack-lg relative z-10">
+            <div class="flex flex-col gap-stack-sm max-w-xl text-center md:text-left">
+                <h2 class="font-h2 text-surface">Ready to start your recovery?</h2>
+                <p class="font-body-lg text-surface-variant/80">
+                    Take the first step towards a pain-free life. Schedule your initial consultation with our premium specialists today.
+                </p>
+            </div>
+            <div class="shrink-0">
+                <a href="index.html#book" class="inline-block px-10 py-4 rounded-full bg-[#dda94d] text-[#012016] font-label uppercase tracking-widest hover:scale-105 transition-transform shadow-lg shadow-black/20 text-sm">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-surface-dim py-8 border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto px-gutter text-center">
+        <p class="font-body-md text-on-surface-variant">&copy; 2026 Warm Clinical Authority. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
